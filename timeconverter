@@ -1,0 +1,40 @@
+import pytz
+from datetime import datetime
+
+def list_timezones():
+    print("\nAvailable Time Zones (sample):")
+    for tz in ["US/Pacific", "US/Eastern", "Europe/London", "Europe/Paris", "Asia/Tokyo", "Asia/Kolkata", "Australia/Sydney"]:
+        print(f"- {tz}")
+    print("\nFor full list, visit: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones")
+
+def convert_time(source_time_str, source_tz_str, target_tz_str):
+    try:
+        # Parse time input
+        naive_time = datetime.strptime(source_time_str, "%Y-%m-%d %H:%M")
+        
+        # Set source timezone
+        source_tz = pytz.timezone(source_tz_str)
+        localized_time = source_tz.localize(naive_time)
+        
+        # Convert to target timezone
+        target_tz = pytz.timezone(target_tz_str)
+        target_time = localized_time.astimezone(target_tz)
+        
+        return target_time.strftime("%Y-%m-%d %H:%M %Z%z")
+    
+    except Exception as e:
+        return f"Error: {e}"
+
+def main():
+    print("🌍 Welcome to the Timezone Converter 🌍")
+    list_timezones()
+    
+    source_time = input("\nEnter the time (YYYY-MM-DD HH:MM): ")
+    source_zone = input("Enter the source time zone: ")
+    target_zone = input("Enter the target time zone: ")
+    
+    result = convert_time(source_time, source_zone, target_zone)
+    print(f"\n🕒 Converted Time: {result}")
+
+if __name__ == "__main__":
+    main()
